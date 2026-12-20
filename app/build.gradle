@@ -1,0 +1,19 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'app.biketrips'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.biketrips'
+        minSdk 26
+        targetSdk 34
+        versionCode 4
+        versionName '4.0'
+    }
+    buildTypes {
+        release {
+            signingConfig signingConfigs.debug // temporary key, made new by each build
+            minifyEnabled false
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
