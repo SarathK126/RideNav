@@ -51,7 +51,7 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setGeolocationEnabled(true);
         s.setAllowFileAccess(false);
-        s.setUserAgentString(s.getUserAgentString() + " BikeTrips/4.0");
+        s.setUserAgentString(s.getUserAgentString() + " BikeTrips/5.0");
         web.addJavascriptInterface(new Bridge(), "BikeNative");
         web.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
@@ -74,7 +74,9 @@ public class MainActivity extends Activity {
             @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
                 if (picker != null) picker.onReceiveValue(null);
                 picker = cb;
-                Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+                String[] at = p.getAcceptTypes();
+                String type = at != null && at.length > 0 && at[0] != null && at[0].contains("/") ? at[0] : "*/*";
+                Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(type);
                 i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, p.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE);
                 try { startActivityForResult(i, PICK); } catch (ActivityNotFoundException e) { picker = null; return false; }
                 return true;
