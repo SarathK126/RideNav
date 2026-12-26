@@ -1,0 +1,24 @@
+# What's new
+
+## 6.0
+- Motorbike rides ask for the odometer at the start and end (optional). The trip then shows distance by odometer next to GPS distance.
+- Ride readings go into the fuel log, so the fuel-left estimate counts every kilometre.
+- Setting to stop being asked.
+
+## 5.0
+- Scan a photo of the pump display, fuel bill or bike dashboard to fill in a fill-up.
+- Trip meter field, and Log odometer on the Mileage tab.
+- A small copy of each photo is kept on the phone with its entry.
+
+## 4.0
+- Android app that keeps recording with the screen locked.
+
+## 3.0
+- Optional Ola Maps: map, place search, petrol pumps nearby and turn-by-turn text guidance.
+
+## 2.0
+- New design with live speedometer.
+- Mileage tab: fill-ups, km/L, cost per km, fuel left and a quick calculator.
+
+## 1.0
+- Ride recording, trip history, GPX import and export, stats and backups.
