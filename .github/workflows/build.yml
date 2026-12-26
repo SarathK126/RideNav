@@ -1,6 +1,7 @@
 name: Build Android app
 on:
   push:
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
@@ -9,11 +10,37 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.10.2' }
-      - run: gradle --no-daemon assembleRelease
-      - run: cp app/build/outputs/apk/release/app-release.apk bike-trips.apk
+      - name: Put the web app inside the Android app
+        run: |
+          mkdir -p android/app/src/main/assets/www
+          cp web/index.html web/manifest.webmanifest web/*.png android/app/src/main/assets/www/
+      - name: Build
+        working-directory: android
+        run: gradle --no-daemon assembleRelease
+      - run: cp android/app/build/outputs/apk/release/app-release.apk bike-trips.apk
       - uses: actions/upload-artifact@v4
         with: { name: bike-trips, path: bike-trips.apk }
+
+  release:
+    # A push to main with a new versionName puts the APK on the Releases page.
+    needs: apk
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: bike-trips }
+      - name: Create the release if this version is new
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          VER=$(sed -n "s/.*versionName '\(.*\)'.*/\1/p" android/app/build.gradle)
+          if gh release view "v$VER" >/dev/null 2>&1; then echo "v$VER already released"; exit 0; fi
+          awk -v v="## $VER" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "Bike trip tracker $VER" > notes.md
+          gh release create "v$VER" bike-trips.apk --target "$GITHUB_SHA" --title "Bike trips $VER" --notes-file notes.md

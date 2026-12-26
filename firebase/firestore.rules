@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function own(uid) { return request.auth != null && request.auth.uid == uid; }
+    function admin() { return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+
+    // Admins are added by hand in the Firebase console. No app user can write here.
+    match /admins/{uid} {
+      allow get: if own(uid);
+      allow list, write: if false;
+    }
+
+    match /users/{uid} {
+      allow read: if own(uid) || admin();
+      allow create, update: if own(uid)
+        && request.resource.data.keys().hasOnly(['name', 'email', 'rides', 'dist', 'last', 'up'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.up == request.time;
+      allow delete: if own(uid);
+
+      match /trips/{id} {
+        allow read: if own(uid) || admin();
+        allow create, update: if own(uid)
+          && request.resource.data.keys().hasOnly(['id', 'name', 'type', 'start', 'dur', 'move', 'dist', 'max', 'gain', 'cost', 'notes', 'track', 'th', 'sample', 'odo0', 'odo1', 'deleted', 'up'])
+          && request.resource.data.up == request.time;
+        allow delete: if own(uid);
+      }
+      match /fills/{id} {
+        allow read: if own(uid) || admin();
+        allow create, update: if own(uid)
+          && request.resource.data.keys().hasOnly(['id', 'date', 'odo', 'l', 'amt', 'full', 'missed', 'kind', 'trip', 'deleted', 'up'])
+          && request.resource.data.up == request.time;
+        allow delete: if own(uid);
+      }
+    }
+  }
+}
