@@ -1,5 +1,11 @@
 # What's new
 
+## 6.1
+- User accounts with email and password. Each rider's trips and fuel log are private to them and the admin, and sync between phones.
+- Riders tab for the admin, view only.
+- Trips already on a phone can be added to the account at first sign-in.
+- Account deletion removes the account and all its data.
+
 ## 6.0
 - Motorbike rides ask for the odometer at the start and end (optional). The trip then shows distance by odometer next to GPS distance.
 - Ride readings go into the fuel log, so the fuel-left estimate counts every kilometre.
