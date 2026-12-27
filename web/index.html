@@ -97,7 +97,7 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(760px,
 const NAT=window.BikeNative||null; // present only inside the Android app
 const $=id=>document.getElementById(id),APP=!!document.querySelector('meta[name=ride-build]');
 // Firebase web settings. These identify the project and are not secrets: the database rules protect the data.
-const FB=APP?{"apiKey":"AIzaSyAqyPBjdXkM4W3ZMZl3juH_-VO9R6CbTXQ","projectId":"ridenav-india-01"}:null;
+const FB=APP?{"apiKey":"AIzaSyAqyPBjdXkM4W3ZMZl3juH_-VO9R6CbTXQ","projectId":"ridenav-india-01","db":"default"}:null;
 let AUTH=null;try{AUTH=FB&&JSON.parse(localStorage.getItem('bt-auth'))}catch{}
 const NSK=k=>(AUTH&&k!=='ola'?'bt-'+AUTH.uid+'-':'bt-')+k,DBN=AUTH?'bike-trips-'+AUTH.uid:'bike-trips';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),num=(v,d=0)=>Number.isFinite(+v)?+v:d;
@@ -390,7 +390,7 @@ for(const i of['cDist','cFuel','cPrice'])$(i).oninput=calc;
 // ---------- accounts and sync ----------
 // Every change is saved on the phone first, then sent to Firestore. Pending changes wait in the 'out' store.
 let theirs=[],dbRun=null,dbh=null,busy=false,again=false,lastSync=0;
-const IDT='https://identitytoolkit.googleapis.com/v1/accounts:',FDB=FB&&'projects/'+FB.projectId+'/databases/(default)/documents',FS='https://firestore.googleapis.com/v1/';
+const IDT='https://identitytoolkit.googleapis.com/v1/accounts:',FDB=FB&&'projects/'+FB.projectId+'/databases/'+(FB.db||'(default)')+'/documents',FS='https://firestore.googleapis.com/v1/';
 const AERR={EMAIL_EXISTS:'This email already has an account. Sign in instead.',EMAIL_NOT_FOUND:'Email or password is wrong.',INVALID_PASSWORD:'Email or password is wrong.',INVALID_LOGIN_CREDENTIALS:'Email or password is wrong.',INVALID_EMAIL:'Enter a valid email address.',USER_DISABLED:'This account has been disabled.',TOO_MANY_ATTEMPTS_TRY_LATER:'Too many attempts. Wait a few minutes and try again.',WEAK_PASSWORD:'Choose a stronger password.',PASSWORD_DOES_NOT_MEET_REQUIREMENTS:'Choose a stronger password.',OPERATION_NOT_ALLOWED:'Email sign-in is not switched on in Firebase yet.'};
 async function call(url,body,tok,form){let r;try{r=await fetch(url,{method:body===undefined?'GET':'POST',headers:{...(body===undefined?{}:{'Content-Type':form?'application/x-www-form-urlencoded':'application/json'}),...(tok?{Authorization:'Bearer '+tok}:{})},body:body===undefined?undefined:form?new URLSearchParams(body):JSON.stringify(body)})}catch{throw Object.assign(Error('No connection. Check your internet and try again.'),{offline:true})}
   const j=await r.json().catch(()=>({}));if(!r.ok){const e=Array.isArray(j)?j[0]?.error:j.error,code=String(e?.message||'').split(' ')[0];throw Object.assign(Error(AERR[code]||'Something went wrong ('+(code||r.status)+').'),{code,status:r.status})}return j}
