@@ -1,6 +1,7 @@
 # What's new
 
 ## 6.2
+- The app is now called RideNav. Saved trips, settings and backups carry over.
 - Run and Walk activities, alongside Bicycle and Motorbike.
 - Pace per km or mile while moving and after, with splits for every km.
 - Calories estimate from your weight (Stats > Settings).
