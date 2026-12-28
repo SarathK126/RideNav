@@ -1,5 +1,8 @@
 # What's new
 
+## 6.1.1
+- Fix: trips now upload to accounts. 6.1 was looking for the wrong Firebase database.
+
 ## 6.1
 - User accounts with email and password. Each rider's trips and fuel log are private to them and the admin, and sync between phones.
 - Riders tab for the admin, view only.
