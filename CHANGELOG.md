@@ -1,5 +1,11 @@
 # What's new
 
+## 6.2
+- Run and Walk activities, alongside Bicycle and Motorbike.
+- Pace per km or mile while moving and after, with splits for every km.
+- Calories estimate from your weight (Stats > Settings).
+- Separate monthly goals and records for each activity.
+
 ## 6.1.1
 - Fix: trips now upload to accounts. 6.1 was looking for the wrong Firebase database.
 
