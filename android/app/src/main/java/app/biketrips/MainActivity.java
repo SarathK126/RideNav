@@ -51,7 +51,7 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setGeolocationEnabled(true);
         s.setAllowFileAccess(false);
-        s.setUserAgentString(s.getUserAgentString() + " BikeTrips/6.1");
+        s.setUserAgentString(s.getUserAgentString() + " BikeTrips/6.1.1");
         web.addJavascriptInterface(new Bridge(), "BikeNative");
         web.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
