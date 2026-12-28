@@ -1,6 +1,6 @@
-# Bike trip tracker (RideNav)
+# RideNav
 
-Records bicycle and motorbike rides, works out fuel mileage, and reads pump, bill and dashboard photos.
+Records bike rides, runs and walks, works out fuel mileage, and reads pump, bill and dashboard photos.
 
 ## Folders
 | Folder | What it is |
@@ -12,7 +12,7 @@ Records bicycle and motorbike rides, works out fuel mileage, and reads pump, bil
 `web/index.html` is the single source for both apps: each Android build copies it in.
 
 ## Getting the Android app
-- Every push builds `bike-trips.apk`. Find it under the run's **Artifacts** on the Actions tab.
+- Every push builds `ridenav.apk`. Find it under the run's **Artifacts** on the Actions tab.
 - A push to `main` with a new `versionName` in `android/app/build.gradle` also puts the APK on the **Releases** page, with notes from `CHANGELOG.md`.
 - Builds are signed with a temporary key, so a new build does not install over an old one: back up in Stats, uninstall, install, restore. A permanent key fixes this. Never commit a signing key here.
 
