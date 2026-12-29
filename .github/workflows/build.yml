@@ -34,6 +34,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
       - uses: actions/download-artifact@v5
         with: { name: ridenav }
       - name: Create the release if this version is new
@@ -44,3 +45,16 @@ jobs:
           awk -v v="## $VER" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
           [ -s notes.md ] || echo "RideNav $VER" > notes.md
           gh release create "v$VER" ridenav.apk --target "$GITHUB_SHA" --title "RideNav $VER" --notes-file notes.md
+      - name: Put the APK on the website
+        # Netlify then serves it at /ridenav.apk. [skip actions] stops this commit from starting another build here.
+        run: |
+          VER=$(sed -n "s/.*versionName '\(.*\)'.*/\1/p" android/app/build.gradle)
+          if [ "$(cat web/ridenav-version.txt 2>/dev/null)" = "$VER" ]; then echo "The website already has $VER"; exit 0; fi
+          cp ridenav.apk web/ridenav.apk
+          echo "$VER" > web/ridenav-version.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add web/ridenav.apk web/ridenav-version.txt
+          git commit -m "Put RideNav $VER on the website [skip actions]"
+          git pull --rebase origin main
+          git push origin HEAD:main
