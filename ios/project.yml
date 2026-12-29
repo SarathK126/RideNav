@@ -1,0 +1,37 @@
+# XcodeGen turns this file into RideNav.xcodeproj (run: xcodegen generate).
+name: RideNav
+options:
+  deploymentTarget: { iOS: "16.0" }
+targets:
+  RideNav:
+    type: application
+    platform: iOS
+    sources: [RideNav]
+    settings:
+      base:
+        # Change this to an ID registered in your Apple Developer account.
+        PRODUCT_BUNDLE_IDENTIFIER: app.ridenav.ios
+        MARKETING_VERSION: "6.2.1"
+        CURRENT_PROJECT_VERSION: "10"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: RideNav/Info.plist
+      properties:
+        CFBundleDisplayName: RideNav
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [location]
+        NSLocationWhenInUseUsageDescription: RideNav records your route, distance and speed while you ride, run or walk, including with the screen locked.
+        NSLocationAlwaysAndWhenInUseUsageDescription: RideNav records your route, distance and speed while you ride, run or walk, including with the screen locked.
+        NSCameraUsageDescription: Take a photo of a pump display, fuel bill or dashboard to fill in readings.
+        NSPhotoLibraryUsageDescription: Pick a photo of a pump display, fuel bill or dashboard to fill in readings.
+        ITSAppUsesNonExemptEncryption: false
+        # Lets the web app's offline support (service worker) run inside the app.
+        WKAppBoundDomains: [ridenav-india.netlify.app]
+schemes:
+  RideNav:
+    build:
+      targets: { RideNav: all }
