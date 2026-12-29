@@ -23,3 +23,6 @@ In Netlify, open the site, then **Site configuration > Build & deploy > Link rep
 1. Change `web/` or `android/` on a branch and open a pull request.
 2. Try the preview link and the APK from that pull request's build.
 3. Raise `versionName` and `versionCode`, add a section to `CHANGELOG.md`, and merge into `main`.
+
+## Android download for riders
+Each release also copies the APK into `web/`, so anyone can download it from the website at `/ridenav.apk`. The app's Settings shows the link on Android phones.
