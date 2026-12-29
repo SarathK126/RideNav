@@ -21,9 +21,9 @@ jobs:
       - name: Build
         working-directory: android
         run: gradle --no-daemon assembleRelease
-      - run: cp android/app/build/outputs/apk/release/app-release.apk bike-trips.apk
+      - run: cp android/app/build/outputs/apk/release/app-release.apk ridenav.apk
       - uses: actions/upload-artifact@v5
-        with: { name: bike-trips, path: bike-trips.apk }
+        with: { name: ridenav, path: ridenav.apk }
 
   release:
     # A push to main with a new versionName puts the APK on the Releases page.
@@ -35,12 +35,12 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v5
-        with: { name: bike-trips }
+        with: { name: ridenav }
       - name: Create the release if this version is new
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           VER=$(sed -n "s/.*versionName '\(.*\)'.*/\1/p" android/app/build.gradle)
           if gh release view "v$VER" >/dev/null 2>&1; then echo "v$VER already released"; exit 0; fi
           awk -v v="## $VER" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
-          [ -s notes.md ] || echo "Bike trip tracker $VER" > notes.md
-          gh release create "v$VER" bike-trips.apk --target "$GITHUB_SHA" --title "Bike trips $VER" --notes-file notes.md
+          [ -s notes.md ] || echo "RideNav $VER" > notes.md
+          gh release create "v$VER" ridenav.apk --target "$GITHUB_SHA" --title "RideNav $VER" --notes-file notes.md

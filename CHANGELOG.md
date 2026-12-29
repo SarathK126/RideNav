@@ -1,5 +1,8 @@
 # What's new
 
+## 6.2.1
+- The app is now called RideNav. Saved trips, settings and backups carry over. The Android download is now ridenav.apk.
+
 ## 6.2
 - Run and Walk activities, alongside Bicycle and Motorbike.
 - Pace per km or mile while moving and after, with splits for every km.
