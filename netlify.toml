@@ -1,7 +1,18 @@
-# Netlify serves the web app straight from the web folder. There is no build step.
+# Netlify serves the web app from the web folder. The build step only writes
+# web/config.json from the OLA_MAPS_KEY environment variable.
 [build]
   publish = "web"
-  command = ""
+  command = "node scripts/write-config.mjs"
+
+[build.environment]
+  # The Ola key is meant to be public in the app, so Netlify should not stop the build when it appears.
+  SECRETS_SCAN_OMIT_KEYS = "OLA_MAPS_KEY"
+
+[[headers]]
+  for = "/config.json"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "no-cache"
 
 [[headers]]
   for = "/sw.js"

@@ -23,3 +23,6 @@ In Netlify, open the site, then **Site configuration > Build & deploy > Link rep
 1. Change `web/` or `android/` on a branch and open a pull request.
 2. Try the preview link and the APK from that pull request's build.
 3. Raise `versionName` and `versionCode`, add a section to `CHANGELOG.md`, and merge into `main`.
+
+## Ola Maps key
+Set it once in Netlify: **Project configuration > Environment variables > Add a variable**, key `OLA_MAPS_KEY`, value your Ola Maps API key. Do not tick "Contains secret values": the key is a browser key that app users can see. Then redeploy. On the Ola site, allow these domains on the key: `ridenav-india.netlify.app` and `appassets.androidplatform.net` (the Android app).

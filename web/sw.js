@@ -1,5 +1,5 @@
 // Keeps the app opening without a signal. Map tiles are left to the browser's own cache.
-const C='bike-trips-v6-2-1',SHELL=['./','manifest.webmanifest','icon-192.png','icon-512.png'];
+const C='bike-trips-v6-3',SHELL=['./','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
