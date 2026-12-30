@@ -1,5 +1,9 @@
 # What's new
 
+## 6.3
+- Ola Maps is built in. The app owner sets the key once in Netlify, and riders no longer see a key setting.
+- Without a key, or if Ola is unavailable, maps use OpenStreetMap.
+
 ## 6.2.1
 - The app is now called RideNav. Saved trips, settings and backups carry over. The Android download is now ridenav.apk.
 
